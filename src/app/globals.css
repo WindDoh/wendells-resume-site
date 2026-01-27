@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  /* Default to dark mode palette immediately, effectively making it "dark mode by default" */
+  --background: #09090b; /* zinc-950 */
+  --foreground: #f4f4f5; /* zinc-100 */
+}
+
+/*
+  If we want to strictly enforce dark mode regardless of system preference,
+  we can just set the variables above.
+
+  If we want to allow light mode but default to dark, we'd use media queries.
+  However, the requirement is "Modern Executive aesthetic—dark mode by default".
+  Usually this means the design is inherently dark.
+*/
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  @apply antialiased selection:bg-adobe-red selection:text-white;
+}
+
+@theme {
+  --color-adobe-red: #DA1A32;
+  --color-zinc-950: #09090b;
+  --color-zinc-900: #18181b;
+  --color-zinc-800: #27272a;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-600: #52525b;
+  --color-zinc-500: #71717a;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-50: #fafafa;
+
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-slate-50: #f8fafc;
+}
