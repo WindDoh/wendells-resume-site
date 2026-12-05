@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wendell Barnes | Résumé and Portfolio
 
-## Getting Started
+A public, single-page résumé and portfolio covering Wendell Barnes’s career, current focus, selected projects, leadership approach, and technical experience.
 
-First, run the development server:
+**Live site:** [wendells-resume-site.vercel.app](https://wendells-resume-site.vercel.app)  
+**Hosting:** [Vercel project `wendells-resume-site`](https://vercel.com/winddohs-projects/wendells-resume-site). The verified production deployment is built from this repository’s `main` branch. The Vercel URL above is the verified production address; `wendellbarnes.com` is not listed as a domain on this Vercel project.
 
-```bash
+## Run locally
+
+Use Node.js 20.9 or newer and npm. The checked-in [npm lockfile](package-lock.json) keeps installs reproducible.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The app uses Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS 4. Builds need access to Google Fonts for the Geist fonts configured through `next/font/google`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to make updates
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [`src/app/page.tsx`](src/app/page.tsx) assembles the homepage sections.
+- [`src/components/`](src/components/) contains the résumé content and UI, including the hero, career timeline, project spotlight, and footer.
+- [`src/app/layout.tsx`](src/app/layout.tsx) defines the page title, description, and social metadata; [`src/app/globals.css`](src/app/globals.css) holds global styles.
 
-## Learn More
+## Verify and release
 
-To learn more about Next.js, take a look at the following resources:
+1. Run `npm run lint` and `npm run build` before merging a site change. To preview the production build locally, run `npm start` after building.
+2. Review the site at a narrow phone width and a desktop width. For content edits, check the affected section and any links you changed.
+3. After a release, confirm in Vercel that the production deployment points to the intended commit, then open the live URL. A successful build or a preview alone does not confirm what the public site is serving.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No GitHub Actions build check was visible on `main` when this README was updated. Until one is added, run the checks above locally for changes to the site.
